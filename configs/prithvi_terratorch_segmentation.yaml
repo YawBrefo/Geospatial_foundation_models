@@ -1,0 +1,78 @@
+# TerraTorch fine-tuning template for Prithvi-EO-2.0 crop type segmentation.
+#
+# Run:   terratorch fit -c configs/prithvi_terratorch_segmentation.yaml
+# Test:  terratorch test -c configs/prithvi_terratorch_segmentation.yaml --ckpt_path <ckpt>
+#
+# Field names follow the TerraTorch examples at the time of writing. Compare
+# with the current examples in the TerraTorch and Prithvi-EO-2.0 repositories
+# before running, since option names change between releases.
+#
+# Data: chips of 6 HLS-style bands over T time steps with per-pixel crop
+# labels, for example the Ghana crop type segmentation dataset
+# (Rustowicz et al. 2019) re-chipped to 224 x 224.
+
+seed_everything: 0
+
+trainer:
+  accelerator: auto
+  precision: 16-mixed
+  max_epochs: 50
+  log_every_n_steps: 10
+  callbacks:
+    - class_path: lightning.pytorch.callbacks.EarlyStopping
+      init_args: {monitor: val/loss, patience: 10}
+    - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+      init_args: {monitor: val/mIoU, mode: max, save_top_k: 1}
+
+data:
+  class_path: terratorch.datamodules.GenericNonGeoSegmentationDataModule
+  init_args:
+    batch_size: 8
+    num_workers: 4
+    train_data_root: data/chips/train/images
+    train_label_data_root: data/chips/train/labels
+    val_data_root: data/chips/val/images
+    val_label_data_root: data/chips/val/labels
+    test_data_root: data/chips/test/images
+    test_label_data_root: data/chips/test/labels
+    img_grep: "*_img.tif"
+    label_grep: "*_mask.tif"
+    num_classes: 5
+    no_label_replace: -1
+    no_data_replace: 0
+    # Replace with per-band statistics computed on YOUR training chips.
+    means: [0.05, 0.08, 0.09, 0.25, 0.22, 0.15]
+    stds: [0.03, 0.03, 0.04, 0.07, 0.06, 0.06]
+    dataset_bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+    output_bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+    rgb_indices: [2, 1, 0]
+
+model:
+  class_path: terratorch.tasks.SemanticSegmentationTask
+  init_args:
+    model_factory: EncoderDecoderFactory
+    model_args:
+      backbone: prithvi_eo_v2_300_tl
+      backbone_pretrained: true
+      backbone_bands: [BLUE, GREEN, RED, NIR_NARROW, SWIR_1, SWIR_2]
+      backbone_num_frames: 4
+      necks:
+        - name: SelectIndices
+          indices: [5, 11, 17, 23]
+        - name: ReshapeTokensToImage
+          effective_time_dim: 4
+        - name: LearnedInterpolateToPyramidal
+      decoder: UNetDecoder
+      decoder_channels: [512, 256, 128, 64]
+      num_classes: 5
+    loss: ce
+    ignore_index: -1
+    freeze_backbone: false   # Run once with true (frozen) and once with false.
+
+optimizer:
+  class_path: torch.optim.AdamW
+  init_args: {lr: 1.0e-4, weight_decay: 0.05}
+
+lr_scheduler:
+  class_path: ReduceLROnPlateau
+  init_args: {monitor: val/loss}

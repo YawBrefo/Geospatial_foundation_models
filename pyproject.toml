@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghanageofm"
+version = "0.1.0"
+description = "Benchmarking open geospatial foundation models for smallholder crop mapping in Ghana"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "pyyaml", "geopandas"]
+
+[project.optional-dependencies]
+dl = ["torch", "torchgeo", "terratorch"]
+gee = ["earthengine-api"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

@@ -1,0 +1,29 @@
+# Probe benchmark configuration.
+# Paths point at the exports from scripts/01_export_gee.py and
+# scripts/03_extract_embeddings.py once joined back to the label points.
+
+epsg: 32630            # UTM zone 30N, metres, covers Ghana
+label_column: crop_id
+
+cross_validation:
+  n_splits: 5
+  block_size_m: 10000  # 10 km blocks. Test 5 km and 20 km as a sensitivity check.
+  seed: 0
+
+label_fractions: [0.01, 0.05, 0.10, 0.25, 1.0]
+seeds: [0, 1, 2]
+probes: [linear, knn, random_forest]
+
+feature_sets:
+  - name: s2_monthly_rf_baseline
+    path: data/exports/s2_monthly_2024.geojson
+    prefixes: [B]
+  - name: alphaearth
+    path: data/exports/alphaearth_2024.geojson
+    prefixes: [A]
+  # - name: galileo_nano
+  #   path: data/exports/galileo_nano_2024.parquet
+  #   prefixes: [emb_]
+  # - name: olmoearth_base
+  #   path: data/exports/olmoearth_base_2024.parquet
+  #   prefixes: [emb_]
