@@ -38,15 +38,23 @@ def patchify(x: torch.Tensor, p: int) -> torch.Tensor:
 
     # Split the grid.
     x = x.reshape(B, C, H // p, p, W // p, p)
-    
+
     # Reorder the axes and flatten the patches.
     return x.permute(0, 2, 4, 3, 5, 1).reshape(B, (H // p) * (W // p), p * p * C)
 
 
 def sincos_pos_embed(n_tokens: int, dim: int) -> torch.Tensor:
+    '''
+    This function builds a fixed position label for every patch token.
+    '''
     """Fixed 2D sine-cosine position embedding, shape (1, N, dim)."""
+    # We assume the tokens are arranged in a square grid, so we can compute the side length of the grid.
     side = int(math.isqrt(n_tokens))
+
+    # Create a meshgrid of coordinates for the grid.
     ys, xs = torch.meshgrid(torch.arange(side), torch.arange(side), indexing="ij")
+
+    # Compute the angular frequencies for the sine and cosine functions.
     omega = 1.0 / (10000 ** (torch.arange(dim // 4) / (dim // 4)))
     parts = []
     for pos in (ys.flatten(), xs.flatten()):
