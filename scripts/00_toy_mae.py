@@ -64,6 +64,7 @@ def sincos_pos_embed(n_tokens: int, dim: int) -> torch.Tensor:
 
 
 class Block(nn.Module):
+    # A simple transformer block with multi-head self-attention and a feedforward network.
     def __init__(self, dim, heads, mlp_ratio=4.0):
         super().__init__()
         self.n1 = nn.LayerNorm(dim)
@@ -80,6 +81,7 @@ class Block(nn.Module):
 
 
 class TinyMAE(nn.Module):
+    # A minimal masked autoencoder for multispectral patches.
     def __init__(self, img=64, patch=8, chans=13, dim=192, depth=6, heads=3,
                  dec_dim=128, dec_depth=2, mask_ratio=0.75):
         super().__init__()
