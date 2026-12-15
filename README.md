@@ -1,6 +1,6 @@
 # ghana-geofm-bench
 
-Do open geospatial foundation models help map smallholder crops in Ghana when labels are scarce and the test region differs from the training region?
+Question: Do open geospatial foundation models help map smallholder crops in Ghana when labels are scarce and the test region differs from the training region?
 
 Most published benchmarks of geospatial foundation models (GeoFMs) use data from Europe and North America. Recent work shows that models degrade sharply when the test region differs from the training region, and that reported scores for the same model often disagree between papers. This repository tests the claim where it matters most, on small, irregular, cloud-affected fields in northern parts of Ghana, under an evaluation protocol that is spatially honest and fully reproducible.
 
