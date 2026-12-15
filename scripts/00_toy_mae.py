@@ -26,11 +26,20 @@ import torch
 import torch.nn as nn
 
 
-# ---------------------------------------------------------------- model ----
+# ---- model ----
 def patchify(x: torch.Tensor, p: int) -> torch.Tensor:
+    ''' 
+    This function cuts a batch of images into square patches and flattens 
+    each patch into a vector. It is the standard first step in a Vision Transformer (ViT) 
+    or a masked autoencoder (MAE), where each patch becomes one token.
+    '''
     """(B, C, H, W) -> (B, N, p*p*C)."""
     B, C, H, W = x.shape
+
+    # Split the grid.
     x = x.reshape(B, C, H // p, p, W // p, p)
+    
+    # Reorder the axes and flatten the patches.
     return x.permute(0, 2, 4, 3, 5, 1).reshape(B, (H // p) * (W // p), p * p * C)
 
 
@@ -128,7 +137,7 @@ class TinyMAE(nn.Module):
         return latent.mean(dim=1)
 
 
-# ----------------------------------------------------------------- data ----
+# ---- data ----
 def synthetic_loader(n=512, chans=13, img=64, batch=32):
     x = torch.randn(n, chans, img, img)
     y = torch.randint(0, 10, (n,))
@@ -171,7 +180,7 @@ def linear_probe(model, train_loader, test_loader, device):
     return clf.score(Xte, yte)
 
 
-# ----------------------------------------------------------------- main ----
+# ---- main ----
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--synthetic", action="store_true")
