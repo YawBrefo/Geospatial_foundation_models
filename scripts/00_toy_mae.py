@@ -136,6 +136,7 @@ class TinyMAE(nn.Module):
         ids_restore = ids_shuffle.argsort(dim=1)
         ids_keep = ids_shuffle[:, :keep]
         x_kept = torch.gather(x, 1, ids_keep[..., None].expand(-1, -1, D))
+        # Create a mask tensor where 1 indicates a masked token and 0 indicates a kept token.
         mask = torch.ones(B, N, device=x.device)
         mask[:, :keep] = 0
         mask = torch.gather(mask, 1, ids_restore)  # 1 = masked
