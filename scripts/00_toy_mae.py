@@ -120,13 +120,17 @@ class TinyMAE(nn.Module):
 
         # Define the final linear layer that maps the decoder output to the original patch size.
         self.head = nn.Linear(dec_dim, patch * patch * chans)
-        
+
         # Initialize the mask token with a normal distribution.
         nn.init.normal_(self.mask_token, std=0.02)
 
     def random_mask(self, x):
+        # Randomly mask a fraction of the input tokens and return the kept tokens, 
+        # the mask, and the indices to restore the original order.
         B, N, D = x.shape
+        # Compute the number of tokens to keep based on the mask ratio.
         keep = int(N * (1 - self.mask_ratio))
+        # Generate random noise for each token and sort it to create a random permutation of the tokens.
         noise = torch.rand(B, N, device=x.device)
         ids_shuffle = noise.argsort(dim=1)
         ids_restore = ids_shuffle.argsort(dim=1)
