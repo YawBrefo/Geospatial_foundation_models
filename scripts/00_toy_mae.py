@@ -85,18 +85,43 @@ class TinyMAE(nn.Module):
     def __init__(self, img=64, patch=8, chans=13, dim=192, depth=6, heads=3,
                  dec_dim=128, dec_depth=2, mask_ratio=0.75):
         super().__init__()
+        # Store the patch size and mask ratio for later use.
         self.patch, self.mask_ratio = patch, mask_ratio
+
+        # Compute the number of patches in the image.
         n = (img // patch) ** 2
+
+        # Define the embedding layer that maps each patch to a vector of size `dim`.
         self.embed = nn.Linear(patch * patch * chans, dim)
+
+        # Define the positional embedding for the patches using sine and cosine functions.
         self.register_buffer("pos", sincos_pos_embed(n, dim))
+
+        # Define the encoder as a list of transformer blocks.
         self.encoder = nn.ModuleList([Block(dim, heads) for _ in range(depth)])
+
+        # Define a layer normalization for the encoder output.
         self.enc_norm = nn.LayerNorm(dim)
+
+        # Define the decoder that maps the encoder output to a lower-dimensional space.
         self.to_dec = nn.Linear(dim, dec_dim)
+        
+        # Define a learnable mask token that will be used to fill in the masked patches during decoding.
         self.mask_token = nn.Parameter(torch.zeros(1, 1, dec_dim))
+
+        # Define the positional embedding for the decoder using sine and cosine functions.
         self.register_buffer("dec_pos", sincos_pos_embed(n, dec_dim))
+
+        # Define the decoder as a list of transformer blocks.
         self.decoder = nn.ModuleList([Block(dec_dim, 4) for _ in range(dec_depth)])
+
+        # Define a layer normalization for the decoder output.
         self.dec_norm = nn.LayerNorm(dec_dim)
+
+        # Define the final linear layer that maps the decoder output to the original patch size.
         self.head = nn.Linear(dec_dim, patch * patch * chans)
+        
+        # Initialize the mask token with a normal distribution.
         nn.init.normal_(self.mask_token, std=0.02)
 
     def random_mask(self, x):
