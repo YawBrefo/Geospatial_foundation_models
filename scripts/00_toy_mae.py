@@ -182,6 +182,7 @@ class TinyMAE(nn.Module):
 
 # ---- data ----
 def synthetic_loader(n=512, chans=13, img=64, batch=32):
+    # Create a synthetic dataset of random images and labels for testing the model.
     x = torch.randn(n, chans, img, img)
     y = torch.randint(0, 10, (n,))
     ds = torch.utils.data.TensorDataset(x, y)
