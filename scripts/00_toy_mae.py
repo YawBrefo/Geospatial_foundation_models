@@ -190,6 +190,7 @@ def synthetic_loader(n=512, chans=13, img=64, batch=32):
 
 
 def eurosat_loaders(root, batch=64):
+    # Load the EuroSAT dataset using TorchGeo and prepare data loaders for training and testing.
     from torchgeo.datasets import EuroSAT  # imported here so --synthetic needs no torchgeo
 
     def to_tensors(sample):
@@ -208,6 +209,7 @@ def eurosat_loaders(root, batch=64):
 
 
 def linear_probe(model, train_loader, test_loader, device):
+    # Train a linear classifier on the frozen encoder features and evaluate its accuracy on the test set.
     from sklearn.linear_model import LogisticRegression
 
     def collect(loader):
