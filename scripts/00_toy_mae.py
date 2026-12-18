@@ -143,6 +143,7 @@ class TinyMAE(nn.Module):
         return x_kept, mask, ids_restore
 
     def encode(self, imgs, mask=True):
+        # Encode the input images into latent representations, optionally applying random masking.
         x = self.embed(patchify(imgs, self.patch)) + self.pos
         if mask:
             x, m, ids = self.random_mask(x)
@@ -153,6 +154,8 @@ class TinyMAE(nn.Module):
         return self.enc_norm(x), m, ids
 
     def forward(self, imgs):
+        # Forward pass through the model: encode the images, decode the latent representations,
+        # and compute the reconstruction loss against the original images.
         latent, mask, ids_restore = self.encode(imgs, mask=True)
         x = self.to_dec(latent)
         B, N = ids_restore.shape
