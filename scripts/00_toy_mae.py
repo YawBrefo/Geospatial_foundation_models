@@ -213,6 +213,7 @@ def linear_probe(model, train_loader, test_loader, device):
     from sklearn.linear_model import LogisticRegression
 
     def collect(loader):
+        # Collect features and labels from the data loader using the model's encoder.
         X, Y = [], []
         for imgs, y in loader:
             X.append(model.features(imgs.to(device)).cpu())
