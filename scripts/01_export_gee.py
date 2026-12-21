@@ -31,6 +31,7 @@ CLEAR_THRESHOLD = 0.60  # Cloud Score+ cs_cdf; higher means clearer
 
 
 def s2_monthly_composites(region, year, start_month, end_month):
+    # Sentinel-2 surface reflectance harmonized collection and Cloud Score+ collection.
     s2 = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
     csp = ee.ImageCollection("GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED")
 
