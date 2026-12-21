@@ -36,6 +36,7 @@ def s2_monthly_composites(region, year, start_month, end_month):
     csp = ee.ImageCollection("GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED")
 
     def mask(img):
+        # Mask pixels with Cloud Score+ below the threshold.
         return img.updateMask(img.select("cs_cdf").gte(CLEAR_THRESHOLD))
 
     col = (
