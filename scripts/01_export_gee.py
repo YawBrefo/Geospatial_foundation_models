@@ -57,6 +57,7 @@ def s2_monthly_composites(region, year, start_month, end_month):
 
 
 def alphaearth_embeddings(region, year):
+    # Annual embeddings from the Satellite Embedding dataset.
     col = ee.ImageCollection("GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL")
     return (
         col.filterBounds(region)
