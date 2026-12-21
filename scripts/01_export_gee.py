@@ -52,7 +52,7 @@ def s2_monthly_composites(region, year, start_month, end_month):
         comp = col.filterDate(start, start.advance(1, "month")).median()
         comp = comp.rename([f"{b}_m{m:02d}" for b in S2_BANDS])
         months.append(comp)
-    # Gaps stay masked. Fill them later in Python so the choice is explicit.
+    # Gaps stay masked for now. Fill them later in Python so the choice is explicit.
     return ee.Image.cat(months).toFloat()
 
 
