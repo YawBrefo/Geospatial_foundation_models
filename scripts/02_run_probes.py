@@ -63,6 +63,7 @@ def main():
 
     results = []
     if args.synthetic:
+        # Generate synthetic data for a quick check without downloading any files.
         df, x, y = synthetic()
         X, _, _ = select_features(df, ["A"])
         splits = list(spatial_kfold(x, y, n_splits=5, block_size_m=20_000))
