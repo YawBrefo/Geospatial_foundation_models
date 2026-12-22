@@ -24,6 +24,7 @@ from ghanageofm.splits import spatial_kfold
 
 
 def load_table(path: str, epsg: int):
+    # Load a GeoDataFrame from a GeoJSON or GeoParquet file and convert to the given EPSG.
     import geopandas as gpd
 
     gdf = gpd.read_parquet(path) if path.endswith(".parquet") else gpd.read_file(path)
