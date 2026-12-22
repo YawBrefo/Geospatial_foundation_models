@@ -6,7 +6,7 @@ Most published benchmarks of geospatial foundation models (GeoFMs) use data from
 
 ## Research questions
 
-1. **Label efficiency.** How much better are frozen GeoFM embeddings than a well-tuned random forest on Sentinel-2 composites when only 1%, 5%, 10% or 25% of labels are available?
+1. **Label efficiency.** Find how much better are frozen GeoFM embeddings than a well-tuned random forest on Sentinel-2 composites when only 1%, 5%, 10% or 25% of labels are available?
 2. **Geographic transfer.** How much accuracy is lost when training in Northern Region and testing in Upper West Region?
 3. **Adaptation.** For a pixel segmentation task, how do a frozen encoder, full fine-tuning and parameter efficient fine-tuning (LoRA) compare in accuracy and compute?
 4. **Usable estimates.** What crop area estimates, with confidence intervals, follow from each model's map?
