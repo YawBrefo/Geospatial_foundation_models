@@ -43,6 +43,8 @@ def select_features(df: pd.DataFrame, prefixes):
 
 
 def synthetic(n=1500, seed=0):
+    # Generate a synthetic dataset with `n` samples, 64 features, and 5 classes. 
+    # The features are normally distributed around the class label.
     rng = np.random.default_rng(seed)
     x, y = rng.uniform(0, 200_000, n), rng.uniform(0, 200_000, n)
     labels = rng.integers(0, 5, n)
