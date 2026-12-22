@@ -33,6 +33,7 @@ def load_table(path: str, epsg: int):
 
 
 def select_features(df: pd.DataFrame, prefixes):
+    # Select numeric features from a DataFrame by prefix and fill missing values with the column median.
     cols = [c for c in df.columns if any(c.startswith(p) for p in prefixes)]
     X = df[cols].apply(pd.to_numeric, errors="coerce")
     # Fill cloud gaps with the column median and record how many were filled.
