@@ -10,6 +10,7 @@ Usage
     # Quick check on synthetic data, no downloads needed
     python scripts/02_run_probes.py --synthetic
 """
+# Import required libraries.
 from __future__ import annotations
 
 import argparse
