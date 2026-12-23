@@ -87,7 +87,7 @@ def main():
                                  fractions=cfg["label_fractions"], probes=cfg["probes"],
                                  seeds=cfg["seeds"], feature_name=fs["name"])
             )
-
+    # Concatenate results from all feature sets and save to CSV.
     res = pd.concat(results, ignore_index=True)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     res.to_csv(args.out, index=False)
