@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+# Import functions from the ghanageofm package.
 from ghanageofm.probe import label_efficiency
 from ghanageofm.splits import spatial_kfold
 
