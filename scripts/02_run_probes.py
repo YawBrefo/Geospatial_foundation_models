@@ -73,6 +73,7 @@ def main():
                              fractions=(0.05, 0.25, 1.0), seeds=(0,), feature_name="synthetic")
         )
     else:
+        # Load the configuration file and run probes on each feature set specified in the config.
         cfg = yaml.safe_load(Path(args.config).read_text())
         cv = cfg["cross_validation"]
         for fs in cfg["feature_sets"]:
